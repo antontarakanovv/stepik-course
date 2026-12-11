@@ -2,6 +2,8 @@
 from .base_page import BasePage
 from .locators import ProductPageLocators
 from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
 
 
 class ProductPage(BasePage):
@@ -23,6 +25,11 @@ class ProductPage(BasePage):
         ).text
 
     def get_success_message(self):
+        WebDriverWait(self.browser, 10).until(
+            EC.presence_of_element_located(
+                ProductPageLocators.SUCCESS_MESSAGE
+            )
+        )
         element = self.browser.find_element(
             *ProductPageLocators.SUCCESS_MESSAGE
         )
@@ -34,11 +41,21 @@ class ProductPage(BasePage):
         return message.text
 
     def get_basket_price(self):
+        WebDriverWait(self.browser, 10).until(
+            EC.presence_of_element_located(
+                ProductPageLocators.BASKET_PRICE
+            )
+        )
         return self.browser.find_element(
             By.CSS_SELECTOR, ".basket-mini"
         ).text.split("£")[1].split()[0]
 
     def should_be_same_product_name(self, product_name):
+        WebDriverWait(self.browser, 10).until(
+            EC.presence_of_element_located(
+                ProductPageLocators.SUCCESS_MESSAGE
+            )
+        )
         success_name = self.browser.find_element(
             *ProductPageLocators.SUCCESS_MESSAGE
         ).text

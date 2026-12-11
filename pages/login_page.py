@@ -16,3 +16,23 @@ class LoginPage(BasePage):
         assert self.is_element_present(
             *LoginPageLocators.REGISTER_FORM
         ), "Register form is not presented"
+
+    def register_new_user(self, email, password):
+      email_field = self.browser.find_element(
+          *LoginPageLocators.REGISTRATION_EMAIL
+      )
+      email_field.send_keys(email)
+
+      password_field = self.browser.find_element(
+          *LoginPageLocators.REGISTRATION_PASSWORD
+      )
+      password_field.send_keys(password)
+
+      password_confirm = self.browser.find_element(
+          *LoginPageLocators.REGISTRATION_PASSWORD_CONFIRM
+      )
+      password_confirm.send_keys(password)
+
+      self.browser.find_element(
+          *LoginPageLocators.REGISTRATION_SUBMIT
+      ).click()
