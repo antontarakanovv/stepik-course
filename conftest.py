@@ -11,7 +11,7 @@ def pytest_addoption(parser):
     )
 
 
-@pytest.fixture
+@pytest.fixture(scope="module")
 def browser(request):
     user_language = request.config.getoption('language')
     options = webdriver.ChromeOptions()
