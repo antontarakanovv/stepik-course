@@ -16,3 +16,7 @@ class ProductPageLocators:
     PRODUCT_PRICE = (By.CSS_SELECTOR, ".product_main .price_color")
     SUCCESS_MESSAGE = (By.CSS_SELECTOR, ".alertinner strong")
     BASKET_PRICE = (By.CSS_SELECTOR, ".basket-mini .price_color")
+
+
+class BasePageLocators:
+    BASKET_LINK = (By.CSS_SELECTOR, ".basket-mini a")
